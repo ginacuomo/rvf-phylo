@@ -208,9 +208,9 @@ metadata <- metadata %>%
 # output the metadata file
 write.csv(metadata, "data/metadata.csv", row.names = FALSE)
 
-# make a csv of the sequences that are missing a collection date
-fix_dates <- metadata %>% 
+# make a csv of the sequences that are missing a collection date or country of sample
+missing_info <- metadata %>% 
   filter(incomplete == FALSE) %>% 
   filter(Collection_Date == "")
 
-write.csv(fix_dates, "data/01.fix-dates.csv", row.names = FALSE)
+write.csv(missing_info, "data/01.missing-info.csv", row.names = FALSE)
