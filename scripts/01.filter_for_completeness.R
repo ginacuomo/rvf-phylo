@@ -179,7 +179,7 @@ writeXStringSet(filtered_seqs_l, "data-generation/01_l_completeness.fasta")
 # 4. Add notes to metadata for incomplete sequences --------------------------
 
 # read metadata file
-metadata <- read.csv("data/metadata.csv")
+metadata <- read.csv("data/metadata.csv", header = TRUE)
 
 # vector of omitted sequences with editted names so they match the metadata
 omit_sequences <- c(omit_sequences_s,
@@ -206,4 +206,4 @@ metadata <- metadata %>%
   relocate(incomplete, reversed)
 
 # output the metadata file
-write.csv(metadata, "data/metadata.csv")
+write.csv(metadata, "data/metadata.csv", row.names = FALSE)
